@@ -1,0 +1,52 @@
+﻿@model List<ValidationTrack.Models.ValidationIssue>
+
+<h2>Validation Issues</h2>
+
+<p>
+    <a asp-controller="ValidationIssue"
+       asp-action="Create"
+       asp-route-testCaseId="@ViewBag.TestCaseId"
+       class="btn btn-primary">
+        Report Issue
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Issue Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Reported Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var issue in Model)
+        {
+            <tr>
+                <td>@issue.Id</td>
+                <td>@issue.IssueTitle</td>
+                <td>@issue.Description</td>
+                <td>@issue.Status</td>
+                <td>@issue.ReportedDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="mt-3">
+    <a asp-controller="ValidationProject"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Back to Projects
+    </a>
+</p>
+<p class="mt-3">
+    <a asp-controller="TestCase"
+       asp-action="Index"
+       asp-route-projectId="@ViewBag.ProjectId"
+       class="btn btn-secondary">
+        Back to Tests
+    </a>
+</p>

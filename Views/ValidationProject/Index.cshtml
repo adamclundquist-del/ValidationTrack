@@ -1,0 +1,42 @@
+﻿@model List<ValidationTrack.Models.ValidationProject>
+
+<h2>Validation Projects</h2>
+
+<p>
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Create Project
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Project Name</th>
+            <th>Status</th>
+            <th>Created Date</th>
+            <th>Tests</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var project in Model)
+        {
+            <tr>
+                <td>@project.Id</td>
+                <td>@project.ProjectName</td>
+                <td>@project.Status</td>
+                <td>@project.CreatedDate</td>
+                <td>
+                    <a asp-controller="TestCase"
+                       asp-action="Index"
+                       asp-route-projectId="@project.Id"
+                       class="btn btn-primary btn-sm">
+                        View Tests
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

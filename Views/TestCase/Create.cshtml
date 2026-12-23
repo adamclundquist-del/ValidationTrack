@@ -1,0 +1,55 @@
+﻿@model ValidationTrack.Models.TestCase
+
+<h2>Create Validation Test</h2>
+
+<form asp-controller="TestCase" asp-action="Create" method="post">
+@Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="ValidationProjectId" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TestName">Test Name</label>
+        <input asp-for="TestName" class="form-control" />
+        <span asp-validation-for="TestName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ExpectedResult">Expected Result</label>
+        <textarea asp-for="ExpectedResult" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ActualResult">Actual Result</label>
+        <textarea asp-for="ActualResult" class="form-control"></textarea>
+    </div>
+
+    <div class
+        <div class="mb-3">
+    <label asp-for="Status">Test Status</label>
+    <select asp-for="Status" class="form-select">
+        <option value="Not Tested">Not Tested</option>
+        <option value="Pass">Pass</option>
+        <option value="Fail">Fail</option>
+    </select>
+</div>
+<div class="mb-3">
+    <label asp-for="TestedBy">Tested By</label>
+    <input asp-for="TestedBy" class="form-control" />
+    <span asp-validation-for="TestedBy" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ReviewedBy">Reviewed By</label>
+    <input asp-for="ReviewedBy" class="form-control" />
+    <span asp-validation-for="ReviewedBy" class="text-danger"></span>
+</div>
+
+<button type="submit" class="btn btn-success">
+    Save Test
+</button>
+<a asp-controller="TestCase"
+   asp-action="Index"
+   asp-route-projectId="@Model.ValidationProjectId"
+   class="btn btn-secondary ms-2">
+    Cancel
+</a>
+</form>

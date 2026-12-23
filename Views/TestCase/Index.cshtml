@@ -1,0 +1,60 @@
+﻿@model List<ValidationTrack.Models.TestCase>
+
+<h2>Validation Tests</h2>
+
+<p>
+    <a asp-controller="TestCase"
+       asp-action="Create"
+       asp-route-projectId="@ViewBag.ProjectId"
+       class="btn btn-primary">
+        Add Test
+    </a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Test Name</th>
+            <th>Expected Result</th>
+            <th>Actual Result</th>
+            <th>Status</th>
+            <th>Tested By</th>
+            <th>Reviewed By</th>
+            <th>Created Date</th>
+            <th>Issues</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var test in Model)
+        {
+            <tr>
+                <td>@test.Id</td>
+                <td>@test.TestName</td>
+                <td>@test.ExpectedResult</td>
+                <td>@test.ActualResult</td>
+                <td>@test.Status</td>
+                <td>@(test.TestedBy ?? "Not Recorded")</td>
+                <td>@(test.ReviewedBy ?? "Pending Review")</td>
+                <td>@test.CreatedDate.ToShortDateString()</td>
+                <td>
+                    <a asp-controller="ValidationIssue"
+                       asp-action="Index"
+                       asp-route-testCaseId="@test.Id"
+                       class="btn btn-primary btn-sm">
+                        View Issues
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-controller="ValidationProject"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Back to Projects
+    </a>
+</p>
