@@ -1,0 +1,23 @@
+# Visual Studio temporary files
+.vs/
+*.user
+*.suo
+
+# Generated build files
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Local development settings
+appsettings.Development.json
+.env
+.env.*
+
+# Local database and backup files
+*.bak
+*.mdf
+*.ldf
+
+# Test output
+TestResults/
